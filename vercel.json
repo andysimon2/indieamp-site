@@ -24,6 +24,10 @@
     {
       "source": "/new-platform",
       "destination": "/new-platform.html"
+    },
+    {
+      "source": "/newhome2",
+      "destination": "/newhome2.html"
     }
   ]
 }
