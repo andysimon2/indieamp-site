@@ -44,32 +44,35 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.statusCode = 405; res.setHeader('Allow', 'POST'); return res.end() }
   const b = await readBody(req)
   // Honeypot: a filled hidden field is a bot — answer as if sent, send nothing.
-  if (clip(b.website, 50)) return answer(req, res, 200, { ok: true }, '/contact.html?sent=1')
-  const t = Number(b.t); if (!Number.isFinite(t) || Date.now() - t < MIN_FILL_MS) return answer(req, res, 200, { ok: true }, '/contact.html?sent=1')
-  if (limited(clientIp(req))) return answer(req, res, 429, { ok: false, error: 'Please wait a few minutes before sending another message.' }, '/contact.html?error=rate')
+  if (clip(b.website, 50)) return answer(req, res, 200, { ok: true }, '/contact?sent=1')
+  const t = Number(b.t); if (!Number.isFinite(t) || Date.now() - t < MIN_FILL_MS) return answer(req, res, 200, { ok: true }, '/contact?sent=1')
+  if (limited(clientIp(req))) return answer(req, res, 429, { ok: false, error: 'Please wait a few minutes before sending another message.' }, '/contact?error=rate')
 
   const name = clip(b.name, LIMITS.name), email = clip(b.email, LIMITS.email), org = clip(b.org, LIMITS.org), role = clip(b.role, LIMITS.role), message = clip(b.message, LIMITS.message)
-  if (!name || !looksLikeEmail(email) || !message) return answer(req, res, 400, { ok: false, error: 'Please add your name, a valid email address and a message.' }, '/contact.html?error=fields')
+  if (!name || !looksLikeEmail(email) || !message) return answer(req, res, 400, { ok: false, error: 'Please add your name, a valid email address and a message.' }, '/contact?error=fields')
 
   const key = process.env.MAILGUN_API_KEY, domain = process.env.MAILGUN_DOMAIN, to = process.env.CONTACT_TO
-  if (!key || !domain || !to) { console.error('[contact] mail is not configured'); return answer(req, res, 503, { ok: false, error: 'The form is not available right now.' }, '/contact.html?error=unavailable') }
+  if (!key || !domain || !to) { console.error('[contact] mail is not configured'); return answer(req, res, 503, { ok: false, error: 'The form is not available right now.' }, '/contact?error=unavailable') }
 
+  // Member-store count: one of four fixed bands, only for a network; anything else is dropped.
+  const STORE_BANDS = { 'under-50': 'Under 50', '50-150': '50–150', '150-500': '150–500', '500-plus': '500+' }
+  const stores = role === 'network' ? (STORE_BANDS[clip(b.stores, 20)] || '') : ''
   const roleWord = { network: 'Network / association', member: 'Member store', brand: 'Brand partner', other: 'Other' }[role] || 'Not said'
   const text = [
-    `From: ${name} <${email}>`, `Organization: ${org || '—'}`, `I am a: ${roleWord}`, '',
+    `From: ${name} <${email}>`, `Organization: ${org || '—'}`, `I am a: ${roleWord}`, ...(stores ? [`Member stores: ${stores}`] : []), '',
     message, '', `— sent from indieamp.app/contact · ${new Date().toISOString()} · ${clientIp(req)}`,
   ].join('\n')
   const form = new URLSearchParams({
     from: `IndieAmp website <contact@${domain}>`, to, 'h:Reply-To': `${name.replace(/[<>"]/g, '')} <${email}>`,
-    subject: `[indieamp.app] ${roleWord} — ${name}${org ? ` (${org})` : ''}`, text, 'o:tag': 'contact-form',
+    subject: `[indieamp.app] ${roleWord}${stores ? ` (${stores} stores)` : ''} — ${name}${org ? ` (${org})` : ''}`, text, 'o:tag': 'contact-form',
   })
   try {
     const r = await fetch(`https://api.mailgun.net/v3/${domain}/messages`, {
       method: 'POST', headers: { Authorization: 'Basic ' + Buffer.from(`api:${key}`).toString('base64') }, body: form,
     })
-    if (!r.ok) { console.error('[contact] mailgun', r.status, (await r.text()).slice(0, 200)); return answer(req, res, 502, { ok: false, error: 'We could not send your message. Please try again in a minute.' }, '/contact.html?error=send') }
+    if (!r.ok) { console.error('[contact] mailgun', r.status, (await r.text()).slice(0, 200)); return answer(req, res, 502, { ok: false, error: 'We could not send your message. Please try again in a minute.' }, '/contact?error=send') }
   } catch (e) {
-    console.error('[contact] mailgun unreachable', e && e.message); return answer(req, res, 502, { ok: false, error: 'We could not send your message. Please try again in a minute.' }, '/contact.html?error=send')
+    console.error('[contact] mailgun unreachable', e && e.message); return answer(req, res, 502, { ok: false, error: 'We could not send your message. Please try again in a minute.' }, '/contact?error=send')
   }
-  return answer(req, res, 200, { ok: true }, '/contact.html?sent=1')
+  return answer(req, res, 200, { ok: true }, '/contact?sent=1')
 }

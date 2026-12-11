@@ -85,8 +85,9 @@
 </div>
 <div class="row">
 <label>Organization <span style="font-weight:400;color:var(--muted)">(optional)</span><input name="org" type="text" autocomplete="organization" maxlength="160"></label>
-<label>I am a<select name="role"><option value="network">Network or association</option><option value="member">Member store</option><option value="brand">Brand partner</option><option value="other">Other</option></select></label>
+<label>I am a<select name="role" id="cform-role"><option value="network">Network or association</option><option value="member">Member store</option><option value="brand">Brand partner</option><option value="other">Other</option></select></label>
 </div>
+<label id="cform-stores-row">Member stores <span style="font-weight:400;color:var(--muted)">(optional)</span><select name="stores" id="cform-stores"><option value="">Choose…</option><option value="under-50">Under 50</option><option value="50-150">50–150</option><option value="150-500">150–500</option><option value="500-plus">500+</option></select></label>
 <label>Message<textarea name="message" maxlength="4000" required placeholder="For a demo: your organization’s name, roughly how many member stores, and which platforms matter most to them."></textarea></label>
 <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
 <input type="hidden" name="t" id="cform-t" value="">
@@ -95,7 +96,7 @@
 <p class="note">We use what you send only to reply to you. Nothing is added to a mailing list.</p>
 </form>
 <script>
-(function(){var f=document.getElementById('contact-form');if(!f)return;document.getElementById('cform-t').value=String(Date.now());
+(function(){var f=document.getElementById('contact-form');if(!f)return;var rs=document.getElementById('cform-role'),sr=document.getElementById('cform-stores-row'),ss=document.getElementById('cform-stores');function sw(){var on=rs.value==='network';sr.style.display=on?'':'none';if(!on)ss.value=''}rs.addEventListener('change',sw);sw();document.getElementById('cform-t').value=String(Date.now());
 var st=document.getElementById('cform-status'),btn=document.getElementById('cform-send'),q=new URLSearchParams(location.search);
 if(q.get('sent')==='1'){st.textContent='Thank you — your message is on its way. We reply within one business day.';st.className='status ok';f.querySelectorAll('input,textarea,select,button').forEach(function(e){e.disabled=true});}
 else if(q.get('error')){st.textContent='We could not send your message. Please try again in a minute.';st.className='status err';}
