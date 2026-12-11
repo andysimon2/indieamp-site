@@ -12,30 +12,5 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/newhome",
-      "destination": "/newhome.html"
-    },
-    {
-      "source": "/new-how-it-works",
-      "destination": "/new-how-it-works.html"
-    },
-    {
-      "source": "/new-platform",
-      "destination": "/new-platform.html"
-    },
-    {
-      "source": "/newhome2",
-      "destination": "/newhome2.html"
-    },
-    {
-      "source": "/newhome3",
-      "destination": "/newhome3.html"
-    },
-    {
-      "source": "/newhome4",
-      "destination": "/newhome4.html"
-    }
-  ]
+  "cleanUrls": true
 }
