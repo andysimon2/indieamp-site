@@ -28,6 +28,10 @@
     {
       "source": "/newhome2",
       "destination": "/newhome2.html"
+    },
+    {
+      "source": "/newhome3",
+      "destination": "/newhome3.html"
     }
   ]
 }
