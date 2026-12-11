@@ -2,9 +2,28 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.indieamp.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.indieamp.app"
+        }
+      ],
       "destination": "https://indieamp.app/$1",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/newhome",
+      "destination": "/newhome.html"
+    },
+    {
+      "source": "/new-how-it-works",
+      "destination": "/new-how-it-works.html"
+    },
+    {
+      "source": "/new-platform",
+      "destination": "/new-platform.html"
     }
   ]
 }
