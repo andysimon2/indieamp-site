@@ -61,7 +61,7 @@
 .ct-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:start;margin-top:10px}
 .ct-form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px}.ct-form h2{font-size:28px}.ct-form>p{margin-top:8px}
 .ct-side{display:grid;gap:18px}
-.ct-form .cform{margin-top:20px}.ct-side address{font-style:normal;margin-top:6px;line-height:1.6}
+.ct-form .cform{margin-top:20px}.ct-form .cform .row{align-items:end}.ct-form .cform select{height:46px}.ct-form .cform input{height:46px}.ct-side address{font-style:normal;margin-top:6px;line-height:1.6}
 @media(max-width:800px){.ct-grid{grid-template-columns:1fr}.ct-form{padding:22px}}
 </style>
 </head>
@@ -77,18 +77,18 @@
 
 <section class="ct-grid">
 <div class="ct-form"><h2>Send us a message</h2>
-<p>For a demo, tell us your organization’s name and roughly how many member stores you have.</p>
+<p>For a demo, add your organization and its number of member stores.</p>
 <form class="cform" id="contact-form" method="post" action="/api/contact" novalidate>
 <div class="row">
 <label>Your name<input name="name" type="text" autocomplete="name" maxlength="120" required></label>
 <label>Your email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
 </div>
 <div class="row">
-<label>Organization <span style="font-weight:400;color:var(--muted)">(optional)</span><input name="org" type="text" autocomplete="organization" maxlength="160"></label>
+<label><span>Organization <span style="font-weight:400;color:var(--muted)">(optional)</span></span><input name="org" type="text" autocomplete="organization" maxlength="160"></label>
 <label>I am a<select name="role" id="cform-role"><option value="network">Network or association</option><option value="member">Member store</option><option value="brand">Brand partner</option><option value="other">Other</option></select></label>
 </div>
-<label id="cform-stores-row">Member stores <span style="font-weight:400;color:var(--muted)">(optional)</span><select name="stores" id="cform-stores"><option value="">Choose…</option><option value="under-50">Under 50</option><option value="50-150">50–150</option><option value="150-500">150–500</option><option value="500-plus">500+</option></select></label>
-<label>Message<textarea name="message" maxlength="4000" required placeholder="For a demo: your organization’s name, roughly how many member stores, and which platforms matter most to them."></textarea></label>
+<label id="cform-stores-row"><span>Member stores <span style="font-weight:400;color:var(--muted)">(optional)</span></span><select name="stores" id="cform-stores"><option value="">Choose…</option><option value="under-50">Under 50</option><option value="50-150">50–150</option><option value="150-500">150–500</option><option value="500-plus">500+</option></select></label>
+<label>Message<textarea name="message" maxlength="4000" required placeholder="For a demo: how your network works today, and which platforms matter most to your members."></textarea></label>
 <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
 <input type="hidden" name="t" id="cform-t" value="">
 <div><button class="button" type="submit" id="cform-send">Send message</button></div>
