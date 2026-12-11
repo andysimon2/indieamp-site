@@ -10,6 +10,36 @@
       ],
       "destination": "https://indieamp.app/$1",
       "permanent": true
+    },
+    {
+      "source": "/newhome",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/newhome2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/newhome3",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/newhome4",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/new-how-it-works",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/new-platform",
+      "destination": "/platform",
+      "permanent": true
     }
   ],
   "cleanUrls": true
