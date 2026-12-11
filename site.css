@@ -61,3 +61,7 @@ body{font-family:'Instrument Sans',Arial,sans-serif}h1,h2,.serif{font-family:'Ne
 .cform .status.ok{color:var(--green);font-weight:700}
 .cform .status.err{color:#9b2c2c}
 @media(max-width:800px){.cform .row{grid-template-columns:1fr}}
+
+/* six steps with pictures (draft/six-steps) */
+.steps.six{grid-template-columns:repeat(3,1fr);gap:34px 28px}.steps.detail.six{grid-template-columns:repeat(2,1fr);gap:40px 36px}.step img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top center;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:18px}
+@media(max-width:800px){.steps.six,.steps.detail.six{grid-template-columns:1fr}}
