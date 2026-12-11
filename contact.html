@@ -84,7 +84,7 @@
 <label>Your email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
 </div>
 <div class="row">
-<label><span>Organization <span style="font-weight:400;color:var(--muted)">(optional)</span></span><input name="org" type="text" autocomplete="organization" maxlength="160"></label>
+<label><span id="cform-org-label">Organization</span><input name="org" id="cform-org" type="text" autocomplete="organization" maxlength="160" required></label>
 <label>I am a<select name="role" id="cform-role"><option value="network">Network or association</option><option value="member">Member store</option><option value="brand">Brand partner</option><option value="other">Other</option></select></label>
 </div>
 <label id="cform-stores-row"><span>Member stores <span style="font-weight:400;color:var(--muted)">(optional)</span></span><select name="stores" id="cform-stores"><option value="">Choose…</option><option value="under-50">Under 50</option><option value="50-150">50–150</option><option value="150-500">150–500</option><option value="500-plus">500+</option></select></label>
@@ -96,7 +96,7 @@
 <p class="note">We use what you send only to reply to you. Nothing is added to a mailing list.</p>
 </form>
 <script>
-(function(){var f=document.getElementById('contact-form');if(!f)return;var rs=document.getElementById('cform-role'),sr=document.getElementById('cform-stores-row'),ss=document.getElementById('cform-stores');function sw(){var on=rs.value==='network';sr.style.display=on?'':'none';if(!on)ss.value=''}rs.addEventListener('change',sw);sw();document.getElementById('cform-t').value=String(Date.now());
+(function(){var f=document.getElementById('contact-form');if(!f)return;var rs=document.getElementById('cform-role'),sr=document.getElementById('cform-stores-row'),ss=document.getElementById('cform-stores');var ol=document.getElementById('cform-org-label'),oi=document.getElementById('cform-org'),OL={network:'Organization',member:'Store name',brand:'Brand or company',other:'Company <span style="font-weight:400;color:var(--muted)">(optional)</span>'};function sw(){var on=rs.value==='network';sr.style.display=on?'':'none';if(!on)ss.value='';ol.innerHTML=OL[rs.value]||OL.other;oi.required=rs.value!=='other'}rs.addEventListener('change',sw);sw();document.getElementById('cform-t').value=String(Date.now());
 var st=document.getElementById('cform-status'),btn=document.getElementById('cform-send'),q=new URLSearchParams(location.search);
 if(q.get('sent')==='1'){st.textContent='Thank you — your message is on its way. We reply within one business day.';st.className='status ok';f.querySelectorAll('input,textarea,select,button').forEach(function(e){e.disabled=true});}
 else if(q.get('error')){st.textContent='We could not send your message. Please try again in a minute.';st.className='status err';}

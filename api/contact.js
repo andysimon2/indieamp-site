@@ -50,6 +50,7 @@ module.exports = async (req, res) => {
 
   const name = clip(b.name, LIMITS.name), email = clip(b.email, LIMITS.email), org = clip(b.org, LIMITS.org), role = clip(b.role, LIMITS.role), message = clip(b.message, LIMITS.message)
   if (!name || !looksLikeEmail(email) || !message) return answer(req, res, 400, { ok: false, error: 'Please add your name, a valid email address and a message.' }, '/contact?error=fields')
+  if (!org && role !== 'other') return answer(req, res, 400, { ok: false, error: { network: 'Please add your organization.', member: 'Please add your store name.', brand: 'Please add your brand or company.' }[role] || 'Please add your organization.' }, '/contact?error=fields')
 
   const key = process.env.MAILGUN_API_KEY, domain = process.env.MAILGUN_DOMAIN, to = process.env.CONTACT_TO
   if (!key || !domain || !to) { console.error('[contact] mail is not configured'); return answer(req, res, 503, { ok: false, error: 'The form is not available right now.' }, '/contact?error=unavailable') }
