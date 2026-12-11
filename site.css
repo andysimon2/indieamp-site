@@ -82,3 +82,7 @@ footer.sf{background:#eef1e6;border-top:1px solid var(--line);padding:56px 0 26p
 @media(max-width:1050px){nav.open .links .mob{display:block}nav.open .links .legal{display:flex;border-left:0;padding-left:0;gap:18px}nav.open .links .legal a{font-size:16px}}
 @media(max-width:800px){.sf-top{grid-template-columns:1fr;gap:32px}.sf-cols{grid-template-columns:repeat(2,1fr)}footer.sf{padding-top:40px}}
 .sf-brand a.sf-contact{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* steady nav between pages: no weight change on the current link; cross-fade page changes */
+.links a[aria-current=page]{font-weight:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.links .signin[aria-current=page]{font-weight:700}
+@view-transition{navigation:auto}
