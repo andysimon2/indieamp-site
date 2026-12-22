@@ -86,3 +86,4 @@ footer.sf{background:#eef1e6;border-top:1px solid var(--line);padding:56px 0 26p
 /* steady nav between pages: no weight change on the current link; cross-fade page changes */
 .links a[aria-current=page]{font-weight:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.links .signin[aria-current=page]{font-weight:700}
 @view-transition{navigation:auto}
+.sf-brand p.sf-reach{display:flex;align-items:center;gap:14px}.sf-social{display:inline-flex;padding:4px;margin:-4px;color:var(--green)}.sf-social:hover{color:var(--ink)}
